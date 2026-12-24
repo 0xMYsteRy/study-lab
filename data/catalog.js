@@ -49,14 +49,6 @@ window.CATALOG = {
           summary: "Đề chính thức ngày 25/12/2025: 6 câu, 180 phút. Kèm hình vẽ và file đề gốc.",
           level: "HSG Quốc gia",
           tags: ["Đề thi", "2025–2026"]
-        },
-        {
-          id: "can-bang-phuong-trinh",
-          group: "Nhập môn",
-          title: "Cân bằng phương trình hóa học",
-          summary: "Quy tắc bảo toàn nguyên tử, thứ tự cân bằng, và ô tự kiểm tra hệ số.",
-          level: "Cơ bản",
-          tags: ["Phản ứng"]
         }
       ]
     },
