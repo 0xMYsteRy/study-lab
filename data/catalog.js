@@ -40,7 +40,7 @@ window.CATALOG = {
       name: "Hóa học",
       icon: "⚗️",
       color: "#059669",
-      description: "Chuyên đề và đề thi học sinh giỏi Quốc gia.",
+      description: "Chuyên đề và đề thi học sinh giỏi Quốc gia và Quốc tế.",
       lessons: [
         {
           id: "hsg-qg-2025-2026-ngay-1",
