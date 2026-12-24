@@ -31,6 +31,9 @@
   if (lesson) crumbs.push(`<span>${lesson.title}</span>`);
   body.prepend(el("header", { class: "topbar" }, `<nav class="crumbs">${crumbs.join('<span class="sep">/</span>')}</nav>`));
   if (domain) body.style.setProperty("--accent", domain.color);
+  if (C.owner && !document.querySelector("footer")) {
+    body.append(el("footer", {}, `Một sản phẩm của <a href="${C.owner.url}">${C.owner.name}</a>`));
+  }
 
   // ---------- Trang chủ ----------
   if (page === "home") {
