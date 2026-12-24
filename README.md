@@ -53,3 +53,4 @@ Lời giải ẩn/hiện: bọc trong `<details class="solution"><summary>Xem h�
 (để một dòng trống sau `</summary>` và trước `</details>`).
 
 Sau khi sửa `assets/style.css`, `assets/app.js` hay `data/catalog.js`, đổi số `?v=...` trong các file `.html` để trình duyệt tải bản mới.
+Phương trình hoá học có điều kiện trên mũi tên: dùng `\ce{...}` (mhchem), ví dụ `$$\ce{Fe2O3 + 4K2O + 1/2O2 ->[450\,^{\circ}C] 2K4FeO4}\tag{5.1}$$`.
