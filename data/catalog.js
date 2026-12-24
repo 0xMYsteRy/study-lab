@@ -1,8 +1,10 @@
-// Danh mục toàn bộ site. Thêm môn hoặc bài mới: chỉ cần sửa file này
+// Danh mục toàn bộ học viện. Thêm môn hoặc bài mới: chỉ cần sửa file này
 // (xem README.md). "status: soon" = môn chưa có bài, hiện thẻ "Sắp có".
 window.CATALOG = {
   title: "Hồng Phúc Academy",
-  tagline: "Góc tự học nhiều môn — mỗi bài ngắn, dễ hiểu, có checklist để theo dõi tiến độ.",
+  tagline: "Học viện trực tuyến với các chuyên đề chuyên sâu và luyện thi học sinh giỏi. Mỗi chuyên đề có lý thuyết, bài tập và theo dõi tiến độ.",
+  logo: "assets/icons/academy-logo.webp",
+  mark: "assets/icons/academy-mark.png",
   owner: { name: "Hồng Phúc Software", url: "https://hongphucsoftware.com" },
   domains: [
     {

@@ -157,3 +157,9 @@ article ul.checklist li { max-width: none; }
   .domain-card h2 { font-size: 17px; }
   .domain-card p { font-size: 13px; }
 }
+/* Logo học viện */
+.crumbs .brand { display: inline-flex; align-items: center; gap: 6px; }
+.crumbs .brand img { width: 22px; height: 22px; }
+.home-logo { margin: 0 0 12px; }
+.home-logo img { display: block; width: 220px; height: auto; border-radius: 16px; }
+@media (prefers-color-scheme: dark) { .home-logo img { background: #fff; padding: 10px; } }

@@ -2,7 +2,7 @@
 
 Một sản phẩm của [Hồng Phúc Software](https://hongphucsoftware.com). Repo: `study-lab`.
 
-Góc tự học nhiều môn: Tin học, Hóa học, sau này thêm Vật lý, Toán, Kinh tế.
+Học viện trực tuyến: chuyên đề chuyên sâu và luyện thi học sinh giỏi các môn Tin học, Hóa học, Vật lý, Toán, Kinh tế, Vũ trụ học.
 Trang tĩnh HTML/CSS/JS, không cần build, chạy thẳng trên GitHub Pages.
 
 ## Cấu trúc

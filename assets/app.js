@@ -26,7 +26,7 @@
   const href = (...parts) => [root, ...parts].join("/");
 
   // ---------- Thanh trên cùng ----------
-  const crumbs = [`<a href="${href("index.html")}" class="brand">📚 ${C.title}</a>`];
+  const crumbs = [`<a href="${href("index.html")}" class="brand">${C.mark ? `<img src="${href(C.mark)}" alt="">` : "📚"} ${C.title}</a>`];
   if (domain) crumbs.push(`<a href="${href(domain.id, "index.html")}">${domain.icon} ${domain.name}</a>`);
   if (lesson) crumbs.push(`<span>${lesson.title}</span>`);
   body.prepend(el("header", { class: "topbar" }, `<nav class="crumbs">${crumbs.join('<span class="sep">/</span>')}</nav>`));
@@ -37,7 +37,9 @@
 
   // ---------- Trang chủ ----------
   if (page === "home") {
-    document.getElementById("hero").innerHTML = `<h1>${C.title}</h1><p>${C.tagline}</p>`;
+    document.getElementById("hero").innerHTML = C.logo
+      ? `<h1 class="home-logo"><img src="${href(C.logo)}" alt="${C.title}"></h1><p>${C.tagline}</p>`
+      : `<h1>${C.title}</h1><p>${C.tagline}</p>`;
     const grid = document.getElementById("domains");
     for (const d of C.domains) {
       const soon = d.status === "soon";
@@ -49,7 +51,7 @@
         ${d.logo ? `<img class="logo" src="${href(d.logo)}" alt="" loading="lazy">` : `<div class="icon">${d.icon}</div>`}
         <h2>${d.name}</h2>
         <p>${d.description}</p>
-        <div class="meta">${soon ? '<span class="badge">Sắp có</span>' : `${d.lessons.length} bài`}</div>`);
+        <div class="meta">${soon ? '<span class="badge">Sắp có</span>' : `${d.lessons.length} chuyên đề`}</div>`);
       grid.append(card);
     }
   }
