@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài mới</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root=".." data-page="lesson" data-domain="ten-mon" data-lesson="ten-bai">
+<!--
+  MẪU BÀI HỌC
+  1. Copy file này vào thư mục môn, đổi tên thành <id-bai>.html
+  2. Sửa data-domain và data-lesson trên thẻ <body> cho khớp với data/catalog.js
+  3. Thêm bài vào mảng "lessons" của môn trong data/catalog.js
+  Tiêu đề, mô tả, thanh tiến độ và nút bài trước/sau được tạo tự động.
+-->
+<main>
+  <section id="lesson-head"></section>
+  <article>
+    <h2>Ý chính</h2>
+    <p>Giải thích ngắn bằng một hình ảnh đời thường.</p>
+    <div class="callout tip"><strong>Mẹo</strong>Một câu dễ nhớ.</div>
+
+    <h2>Luyện tập</h2>
+    <!-- Mỗi checkbox cần data-track riêng (không trùng trong bài) để lưu tiến độ -->
+    <ul class="checklist">
+      <li><input type="checkbox" data-track="bai-1"><span><a href="#">Bài 1</a><span class="hint">Gợi ý ngắn</span></span></li>
+      <li><input type="checkbox" data-track="bai-2"><span><a href="#">Bài 2</a><span class="hint">Gợi ý ngắn</span></span></li>
+    </ul>
+  </article>
+</main>
+<script src="../data/catalog.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

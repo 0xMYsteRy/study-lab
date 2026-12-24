@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System design trong 1 ngày</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root=".." data-page="lesson" data-domain="tin-hoc" data-lesson="system-design">
+<main>
+  <section id="lesson-head"></section>
+  <article>
+    <h2>Khung trả lời 45 phút</h2>
+    <p>Đề system design rất mở. Người phỏng vấn chấm cách bạn dẫn dắt, không chấm đáp án đúng duy nhất. Đi theo một khung cố định để không bị lạc:</p>
+    <table>
+      <tr><th>Bước</th><th>Làm gì</th><th>Thời gian</th></tr>
+      <tr><td>1. Yêu cầu</td><td>Chốt 3–4 tính năng chính; hỏi quy mô (bao nhiêu user, đọc nhiều hay ghi nhiều), độ trễ, cần nhất quán hay sẵn sàng</td><td>~5 phút</td></tr>
+      <tr><td>2. Thực thể</td><td>Liệt kê các “danh từ” chính: User, Url, Ticket…</td><td>~2 phút</td></tr>
+      <tr><td>3. API</td><td>Mỗi tính năng một endpoint</td><td>~5 phút</td></tr>
+      <tr><td>4. Thiết kế tổng thể</td><td>Vẽ client → service → DB, chạy qua từng API cho đủ chức năng</td><td>~10–15 phút</td></tr>
+      <tr><td>5. Đào sâu</td><td>Quay lại yêu cầu phi chức năng: scale, cache, khóa, lỗi…</td><td>phần còn lại</td></tr>
+    </table>
+    <div class="callout tip"><strong>Mẹo</strong>Làm cho chạy đúng trước, tối ưu sau. Mỗi lựa chọn đều nói kèm đánh đổi: “chọn X vì…, cái giá là…”.</div>
+    <ul class="checklist">
+      <li><input type="checkbox" data-track="framework"><span><a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery" target="_blank" rel="noopener">Delivery Framework</a><span class="hint">Đọc đầu tiên, dùng cho mọi đề</span></span></li>
+    </ul>
+
+    <h2>Buổi sáng · Kiến thức nền</h2>
+    <h3>Caching — để đồ hay dùng ngay trên bàn</h3>
+    <p>Đọc từ bộ nhớ (Redis) nhanh hơn nhiều lần so với DB. Cái giá: dữ liệu có thể cũ, và phải tính khi nào xóa cache.</p>
+    <h3>Indexing — mục lục của cuốn sách</h3>
+    <p>Không có index, DB phải lật từng trang. Index giúp đọc nhanh nhưng làm ghi chậm hơn và tốn chỗ.</p>
+    <h3>Sharding — chia kho ra nhiều chi nhánh</h3>
+    <p>Một DB không chứa nổi thì chia theo một key (user_id…). Chọn key sao cho dữ liệu chia đều và truy vấn chính chỉ đụng một shard.</p>
+    <h3>CAP — khi mạng đứt, chọn đúng hay chọn sẵn sàng</h3>
+    <p>Đặt vé, thanh toán: cần <b>nhất quán</b> (không bán trùng). Newsfeed, lượt like: chấp nhận cũ vài giây để luôn <b>sẵn sàng</b>.</p>
+    <ul class="checklist">
+      <li><input type="checkbox" data-track="caching"><span><a href="https://www.hellointerview.com/learn/system-design/core-concepts/caching" target="_blank" rel="noopener">Caching</a><span class="hint">Cache-aside, TTL, xóa cache khi ghi</span></span></li>
+      <li><input type="checkbox" data-track="indexing"><span><a href="https://www.hellointerview.com/learn/system-design/core-concepts/db-indexing" target="_blank" rel="noopener">Database Indexing</a><span class="hint">B-tree, composite index</span></span></li>
+      <li><input type="checkbox" data-track="sharding"><span><a href="https://www.hellointerview.com/learn/system-design/core-concepts/sharding" target="_blank" rel="noopener">Sharding</a><span class="hint">Chọn shard key, hot spot</span></span></li>
+      <li><input type="checkbox" data-track="cap"><span><a href="https://www.hellointerview.com/learn/system-design/core-concepts/cap-theorem" target="_blank" rel="noopener">CAP Theorem</a><span class="hint">Nhất quán vs sẵn sàng, chọn theo từng tính năng</span></span></li>
+    </ul>
+
+    <h2>Buổi chiều · 4 đề kinh điển</h2>
+    <div class="callout"><strong>Cách luyện</strong>Mỗi đề tự vẽ 35 phút theo khung trên, nói to như đang phỏng vấn. Xong mới mở bài giải để so.</div>
+    <ul class="checklist">
+      <li><input type="checkbox" data-track="bitly"><span><a href="https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly" target="_blank" rel="noopener">Bitly (rút gọn link)</a><span class="hint">Đọc nhiều hơn ghi rất nhiều → cache; sinh mã ngắn không trùng</span></span></li>
+      <li><input type="checkbox" data-track="rate-limiter"><span><a href="https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter" target="_blank" rel="noopener">Rate Limiter</a><span class="hint">Token bucket trong Redis; nhiều server cùng đếm → tránh race condition</span></span></li>
+      <li><input type="checkbox" data-track="ticketmaster"><span><a href="https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster" target="_blank" rel="noopener">Ticketmaster (đặt vé)</a><span class="hint">Giữ chỗ tạm có hạn giờ; không bao giờ bán trùng một ghế</span></span></li>
+      <li><input type="checkbox" data-track="notification"><span><a href="https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system" target="_blank" rel="noopener">Notification System</a><span class="hint">Queue, retry, idempotency để không gửi hai lần</span></span></li>
+    </ul>
+
+    <h2>Nếu gặp bài bị khóa</h2>
+    <p>Một số nội dung trên Hello Interview cần trả phí. Khi đó dùng <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer</a> (miễn phí), có bài <a href="https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/scaling_aws/README.md" target="_blank" rel="noopener">scale lên hàng triệu user trên AWS</a>.</p>
+  </article>
+</main>
+<script src="../data/catalog.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

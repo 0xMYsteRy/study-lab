@@ -1,0 +1,127 @@
+// Dùng chung cho mọi trang. Mỗi trang khai báo trên <body>:
+//   data-root   đường dẫn về thư mục gốc ("." hoặc "..")
+//   data-page   "home" | "domain" | "lesson"
+//   data-domain id môn (trang domain/lesson), data-lesson id bài (trang lesson)
+(function () {
+  const C = window.CATALOG;
+  const body = document.body;
+  const root = body.dataset.root || ".";
+  const page = body.dataset.page;
+  const domain = C.domains.find(d => d.id === body.dataset.domain);
+  const lesson = domain && domain.lessons.find(l => l.id === body.dataset.lesson);
+
+  // localStorage có thể bị chặn (chế độ riêng tư...), nên luôn bọc try/catch.
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} }
+  };
+  const progressKey = (d, l) => `study-lab:progress:${d}/${l}`;
+  const el = (tag, attrs = {}, html = "") => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    n.innerHTML = html;
+    return n;
+  };
+  const href = (...parts) => [root, ...parts].join("/");
+
+  // ---------- Thanh trên cùng ----------
+  const crumbs = [`<a href="${href("index.html")}" class="brand">📚 ${C.title}</a>`];
+  if (domain) crumbs.push(`<a href="${href(domain.id, "index.html")}">${domain.icon} ${domain.name}</a>`);
+  if (lesson) crumbs.push(`<span>${lesson.title}</span>`);
+  body.prepend(el("header", { class: "topbar" }, `<nav class="crumbs">${crumbs.join('<span class="sep">/</span>')}</nav>`));
+  if (domain) body.style.setProperty("--accent", domain.color);
+
+  // ---------- Trang chủ ----------
+  if (page === "home") {
+    document.getElementById("hero").innerHTML = `<h1>${C.title}</h1><p>${C.tagline}</p>`;
+    const grid = document.getElementById("domains");
+    for (const d of C.domains) {
+      const soon = d.status === "soon";
+      const card = el(soon ? "div" : "a", {
+        class: "card domain-card" + (soon ? " soon" : ""),
+        style: `--accent:${d.color}`,
+        ...(soon ? {} : { href: href(d.id, "index.html") })
+      }, `
+        <div class="icon">${d.icon}</div>
+        <h2>${d.name}</h2>
+        <p>${d.description}</p>
+        <div class="meta">${soon ? '<span class="badge">Sắp có</span>' : `${d.lessons.length} bài`}</div>`);
+      grid.append(card);
+    }
+  }
+
+  // ---------- Trang môn ----------
+  if (page === "domain" && domain) {
+    document.getElementById("hero").innerHTML =
+      `<div class="hero-icon">${domain.icon}</div><h1>${domain.name}</h1><p>${domain.description}</p>`;
+    const list = document.getElementById("lessons");
+    domain.lessons.forEach((l, i) => {
+      const p = store.get(progressKey(domain.id, l.id), null);
+      const pct = p && p.total ? Math.round((p.done / p.total) * 100) : 0;
+      list.append(el("a", { class: "card lesson-card", href: `${l.id}.html` }, `
+        <div class="num">${String(i + 1).padStart(2, "0")}</div>
+        <div class="lesson-body">
+          <h2>${l.title}</h2>
+          <p>${l.summary}</p>
+          <div class="meta">
+            <span>${l.level}</span>
+            ${(l.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          ${p ? `<div class="bar small"><span style="width:${pct}%"></span></div><div class="bar-label">${p.done}/${p.total} mục đã xong</div>` : ""}
+        </div>`));
+    });
+    if (!domain.lessons.length) list.append(el("p", { class: "empty" }, "Chưa có bài nào."));
+    if (domain.links && domain.links.length) {
+      const box = document.getElementById("links");
+      box.innerHTML = `<h3>Tài liệu liên quan</h3><ul>${domain.links
+        .map(x => `<li><a href="${x.url}" target="_blank" rel="noopener">${x.title} ↗</a></li>`).join("")}</ul>`;
+    }
+  }
+
+  // ---------- Trang bài học ----------
+  if (page === "lesson" && domain && lesson) {
+    document.title = `${lesson.title} · ${domain.name} · ${C.title}`;
+    const head = document.getElementById("lesson-head");
+    if (head) head.innerHTML = `
+      <div class="meta"><span>${domain.icon} ${domain.name}</span><span>${lesson.level}</span></div>
+      <h1>${lesson.title}</h1><p class="lead">${lesson.summary}</p>`;
+
+    // Checklist: mọi checkbox có data-track được lưu lại và tính vào tiến độ.
+    const boxes = [...document.querySelectorAll("input[type=checkbox][data-track]")];
+    const keyOf = b => `study-lab:${domain.id}/${lesson.id}:${b.dataset.track}`;
+    let progress = null;
+    if (boxes.length) {
+      progress = el("div", { class: "progress" }, `
+        <div class="bar"><span></span></div>
+        <div class="progress-row"><span class="label"></span>
+        <button type="button" class="link-btn">Làm lại từ đầu</button></div>`);
+      head ? head.after(progress) : body.querySelector("main").prepend(progress);
+      progress.querySelector("button").onclick = () => {
+        if (!confirm("Bỏ đánh dấu tất cả mục trong bài này?")) return;
+        boxes.forEach(b => { b.checked = false; store.del(keyOf(b)); });
+        update();
+      };
+    }
+    function update() {
+      const done = boxes.filter(b => b.checked).length;
+      boxes.forEach(b => b.closest("li, label")?.classList.toggle("done", b.checked));
+      if (!progress) return;
+      progress.querySelector(".bar span").style.width = `${(done / boxes.length) * 100}%`;
+      progress.querySelector(".label").textContent = `${done}/${boxes.length} mục đã xong`;
+      store.set(progressKey(domain.id, lesson.id), { done, total: boxes.length });
+    }
+    boxes.forEach(b => {
+      b.checked = store.get(keyOf(b), false);
+      b.addEventListener("change", () => { store.set(keyOf(b), b.checked); update(); });
+    });
+    update();
+
+    // Bài trước / bài sau trong cùng môn
+    const i = domain.lessons.indexOf(lesson);
+    const prev = domain.lessons[i - 1], next = domain.lessons[i + 1];
+    body.querySelector("main").append(el("nav", { class: "pager" }, `
+      ${prev ? `<a href="${prev.id}.html">← ${prev.title}</a>` : `<a href="index.html">← Về ${domain.name}</a>`}
+      ${next ? `<a href="${next.id}.html" class="next">${next.title} →</a>` : ""}`));
+  }
+})();
