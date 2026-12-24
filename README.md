@@ -40,3 +40,10 @@ Môn hoàn toàn mới: thêm một mục vào `domains` với `id`, `name`, `ic
 python3 -m http.server 8000
 ```
 rồi mở http://localhost:8000.
+
+## Viết bài bằng Markdown (khuyên dùng)
+
+Copy `templates/lesson-md.html` và `templates/lesson.md` vào thư mục môn, đổi tên theo id bài,
+sửa `data-md` trên thẻ `<body>`, rồi viết nội dung trong file `.md`.
+Mỗi tiêu đề `## ...` tự có ô "Đã làm". Ảnh `![chú thích](img/...)` tự có chú thích bên dưới.
+Ví dụ: `hoa-hoc/hsg-qg-2025-2026-ngay-1.md`.

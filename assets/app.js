@@ -90,7 +90,40 @@
   }
 
   // ---------- Trang bài học ----------
-  if (page === "lesson" && domain && lesson) {
+  // Bài viết bằng Markdown: <body data-md="ten-file.md"> và <article id="md">.
+  // Mỗi tiêu đề "## ..." trong file .md tự có ô "Đã làm" để theo dõi tiến độ.
+  async function renderMarkdown() {
+    const box = document.getElementById("md");
+    try {
+      const res = await fetch(body.dataset.md, { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      box.innerHTML = window.marked.parse(await res.text(), { breaks: true });
+    } catch (e) {
+      box.innerHTML = `<p class="empty">Không tải được nội dung bài (${e.message}).</p>`;
+      return;
+    }
+    // Ảnh → figure có chú thích lấy từ alt
+    box.querySelectorAll("p > img:only-child").forEach(img => {
+      const fig = el("figure", { class: "md-fig" });
+      img.loading = "lazy";
+      fig.append(img.cloneNode(true), el("figcaption", {}, img.alt));
+      img.parentElement.replaceWith(fig);
+    });
+    // Ô "Đã làm" cho từng tiêu đề cấp 2
+    box.querySelectorAll("h2").forEach((h, i) => {
+      const wrap = el("div", { class: "q-head" });
+      h.replaceWith(wrap);
+      wrap.append(h, el("label", { class: "done-flag" }, `<input type="checkbox" data-track="muc-${i + 1}"> Đã làm`));
+    });
+    box.querySelectorAll("table").forEach(t => {
+      const w = el("div", { class: "table-wrap" });
+      t.replaceWith(w); w.append(t);
+    });
+  }
+
+  async function initLesson() {
+    if (body.dataset.md && window.marked) await renderMarkdown();
+    {
     document.title = `${lesson.title} · ${domain.name} · ${C.title}`;
     const head = document.getElementById("lesson-head");
     if (head) head.innerHTML = `
@@ -134,4 +167,6 @@
       ${prev ? `<a href="${prev.id}.html">← ${prev.title}</a>` : `<a href="index.html">← Về ${domain.name}</a>`}
       ${next ? `<a href="${next.id}.html" class="next">${next.title} →</a>` : ""}`));
   }
+  }
+  if (page === "lesson" && domain && lesson) initLesson();
 })();
