@@ -51,3 +51,5 @@ Ví dụ: `hoa-hoc/hsg-qg-2025-2026-ngay-1.md`.
 Công thức toán: viết `$...$` trong câu hoặc `$$...$$` trên một dòng riêng (cú pháp LaTeX, hiển thị bằng KaTeX).
 Lời giải ẩn/hiện: bọc trong `<details class="solution"><summary>Xem hướng dẫn giải</summary>` … `</details>`
 (để một dòng trống sau `</summary>` và trước `</details>`).
+
+Sau khi sửa `assets/style.css`, `assets/app.js` hay `data/catalog.js`, đổi số `?v=...` trong các file `.html` để trình duyệt tải bản mới.
