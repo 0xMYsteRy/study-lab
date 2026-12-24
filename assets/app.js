@@ -61,7 +61,12 @@
     document.getElementById("hero").innerHTML =
       (domain.logo ? `<img class="hero-logo" src="${href(domain.logo)}" alt="">` : `<div class="hero-icon">${domain.icon}</div>`) + `<h1>${domain.name}</h1><p>${domain.description}</p>`;
     const list = document.getElementById("lessons");
+    let lastGroup = null;
     domain.lessons.forEach((l, i) => {
+      if (l.group && l.group !== lastGroup) {
+        list.append(el("h3", { class: "group-title" }, l.group));
+        lastGroup = l.group;
+      }
       const p = store.get(progressKey(domain.id, l.id), null);
       const pct = p && p.total ? Math.round((p.done / p.total) * 100) : 0;
       list.append(el("a", { class: "card lesson-card", href: `${l.id}.html` }, `

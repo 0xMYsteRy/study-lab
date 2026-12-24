@@ -163,3 +163,33 @@ article ul.checklist li { max-width: none; }
 .home-logo { margin: 0 0 12px; }
 .home-logo img { display: block; width: 220px; height: auto; border-radius: 16px; }
 @media (prefers-color-scheme: dark) { .home-logo img { background: #fff; padding: 10px; } }
+/* Nhóm bài trong trang môn */
+.group-title { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 18px 0 0; }
+.stack > .group-title:first-child { margin-top: 0; }
+
+/* Trang đề thi */
+.exam-info { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; line-height: 1.8; }
+.exam-actions { margin-top: 10px; }
+.exam-actions .btn { text-decoration: none; display: inline-block; }
+.exam .callout { line-height: 1.9; }
+.q-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 40px; padding-top: 8px; border-top: 1px solid var(--line); }
+.q-head h2 { margin: 0; padding: 0; border: 0; }
+.q-head .pts { font-size: 15px; font-weight: 400; color: var(--muted); }
+.q-head .done-flag { white-space: nowrap; }
+.exam p.sub, .exam ul.sub, .exam ol.sub { margin-left: 18px; }
+.exam ol.roman { list-style: lower-roman; padding-left: 28px; }
+.eq { text-align: center; font-size: 17px; position: relative; max-width: none !important; }
+.eq-no { position: absolute; right: 0; color: var(--muted); }
+.arrow { white-space: nowrap; }
+.exam-fig { margin: 12px auto; text-align: center; }
+.exam-fig img { max-width: 100%; height: auto; background: #fff; border-radius: 8px; padding: 6px; }
+.with-fig { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: start; }
+.with-fig .exam-fig { margin: 4px 0 0; max-width: 300px; }
+@media (max-width: 640px) { .with-fig { grid-template-columns: 1fr; } .with-fig .exam-fig { margin: 0 auto; } .eq-no { position: static; margin-left: 8px; } }
+table.num td { text-align: right; font-variant-numeric: tabular-nums; }
+table.num { display: table; width: auto; }
+.table-pair { display: flex; flex-wrap: wrap; gap: 14px; }
+.table-pair table { margin: 0; }
+.eq-table { display: table; width: auto; margin: 10px auto; }
+.eq-table td { border: 0; padding: 4px 18px; }
+.exam-end { text-align: center; margin-top: 36px; color: var(--muted); max-width: none !important; }

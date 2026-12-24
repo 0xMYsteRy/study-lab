@@ -40,10 +40,19 @@ window.CATALOG = {
       name: "Hóa học",
       icon: "⚗️",
       color: "#059669",
-      description: "Phản ứng, phương trình, bảng tuần hoàn.",
+      description: "Chuyên đề và đề thi học sinh giỏi Quốc gia.",
       lessons: [
         {
+          id: "hsg-qg-2025-2026-ngay-1",
+          group: "Đề thi HSG Quốc gia",
+          title: "Đề thi HSG Quốc gia 2025–2026 · Ngày 1",
+          summary: "Đề chính thức ngày 25/12/2025: 6 câu, 180 phút. Kèm hình vẽ và file đề gốc.",
+          level: "HSG Quốc gia",
+          tags: ["Đề thi", "2025–2026"]
+        },
+        {
           id: "can-bang-phuong-trinh",
+          group: "Nhập môn",
           title: "Cân bằng phương trình hóa học",
           summary: "Quy tắc bảo toàn nguyên tử, thứ tự cân bằng, và ô tự kiểm tra hệ số.",
           level: "Cơ bản",
