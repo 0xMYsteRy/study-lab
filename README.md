@@ -47,3 +47,7 @@ Copy `templates/lesson-md.html` và `templates/lesson.md` vào thư mục môn, 
 sửa `data-md` trên thẻ `<body>`, rồi viết nội dung trong file `.md`.
 Mỗi tiêu đề `## ...` tự có ô "Đã làm". Ảnh `![chú thích](img/...)` tự có chú thích bên dưới.
 Ví dụ: `hoa-hoc/hsg-qg-2025-2026-ngay-1.md`.
+
+Công thức toán: viết `$...$` trong câu hoặc `$$...$$` trên một dòng riêng (cú pháp LaTeX, hiển thị bằng KaTeX).
+Lời giải ẩn/hiện: bọc trong `<details class="solution"><summary>Xem hướng dẫn giải</summary>` … `</details>`
+(để một dòng trống sau `</summary>` và trước `</details>`).

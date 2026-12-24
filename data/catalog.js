@@ -45,8 +45,8 @@ window.CATALOG = {
         {
           id: "hsg-qg-2025-2026-ngay-1",
           group: "Đề thi HSG Quốc gia",
-          title: "Đề thi HSG Quốc gia 2025–2026 · Ngày 1",
-          summary: "Đề chính thức ngày 25/12/2025: 6 câu, 180 phút. Kèm hình vẽ và file đề gốc.",
+          title: "Đề thi HSG Quốc gia 2025–2026 · Ngày 1 (Vô cơ)",
+          summary: "Đề chính thức ngày 25/12/2025: 6 câu, 180 phút. Có hướng dẫn giải theo đáp án chính thức.",
           level: "HSG Quốc gia",
           tags: ["Đề thi", "2025–2026"]
         }

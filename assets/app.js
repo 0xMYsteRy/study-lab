@@ -97,7 +97,21 @@
     try {
       const res = await fetch(body.dataset.md, { cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
-      box.innerHTML = window.marked.parse(await res.text(), { breaks: true });
+      // Công thức: $$...$$ (dòng riêng) và $...$ (trong câu), hiển thị bằng KaTeX.
+      // Tách ra trước khi chạy Markdown để Markdown không làm hỏng ký tự \ _ |.
+      const math = [];
+      let src = await res.text();
+      if (window.katex) {
+        const keep = display => (m, tex) => { math.push([tex, display]); return `KTXMATH${math.length - 1}KTX`; };
+        src = src.replace(/\$\$([\s\S]+?)\$\$/g, keep(true)).replace(/\$([^$\n]+?)\$/g, keep(false));
+      }
+      let html = window.marked.parse(src, { breaks: true });
+      html = html.replace(/KTXMATH(\d+)KTX/g, (m, i) => {
+        const [tex, display] = math[+i];
+        try { return window.katex.renderToString(tex, { displayMode: display, throwOnError: false }); }
+        catch { return tex; }
+      });
+      box.innerHTML = html;
     } catch (e) {
       box.innerHTML = `<p class="empty">Không tải được nội dung bài (${e.message}).</p>`;
       return;
