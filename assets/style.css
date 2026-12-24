@@ -147,3 +147,13 @@ article ul.checklist li { max-width: none; }
 .done-flag { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; cursor: pointer; }
 .done-flag input { accent-color: var(--accent); width: 16px; height: 16px; }
 .done-flag.done { color: #059669; font-weight: 600; }
+/* Logo môn học (ảnh nền trắng: luôn đặt trên ô trắng để hợp cả chế độ tối) */
+.domain-card .logo { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 10px; margin-bottom: 4px; }
+.domain-card.soon .logo { filter: grayscale(.35); }
+.hero-logo { width: 120px; height: 120px; object-fit: contain; background: #fff; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 10px; }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .domain-card { padding: 12px; }
+  .domain-card h2 { font-size: 17px; }
+  .domain-card p { font-size: 13px; }
+}

@@ -46,7 +46,7 @@
         style: `--accent:${d.color}`,
         ...(soon ? {} : { href: href(d.id, "index.html") })
       }, `
-        <div class="icon">${d.icon}</div>
+        ${d.logo ? `<img class="logo" src="${href(d.logo)}" alt="" loading="lazy">` : `<div class="icon">${d.icon}</div>`}
         <h2>${d.name}</h2>
         <p>${d.description}</p>
         <div class="meta">${soon ? '<span class="badge">Sắp có</span>' : `${d.lessons.length} bài`}</div>`);
@@ -57,7 +57,7 @@
   // ---------- Trang môn ----------
   if (page === "domain" && domain) {
     document.getElementById("hero").innerHTML =
-      `<div class="hero-icon">${domain.icon}</div><h1>${domain.name}</h1><p>${domain.description}</p>`;
+      (domain.logo ? `<img class="hero-logo" src="${href(domain.logo)}" alt="">` : `<div class="hero-icon">${domain.icon}</div>`) + `<h1>${domain.name}</h1><p>${domain.description}</p>`;
     const list = document.getElementById("lessons");
     domain.lessons.forEach((l, i) => {
       const p = store.get(progressKey(domain.id, l.id), null);

@@ -7,6 +7,7 @@ window.CATALOG = {
   domains: [
     {
       id: "tin-hoc",
+      logo: "assets/icons/tin-hoc.webp",
       name: "Tin học",
       icon: "💻",
       color: "#2563eb",
@@ -33,6 +34,7 @@ window.CATALOG = {
     },
     {
       id: "hoa-hoc",
+      logo: "assets/icons/hoa-hoc.webp",
       name: "Hóa học",
       icon: "⚗️",
       color: "#059669",
@@ -47,8 +49,9 @@ window.CATALOG = {
         }
       ]
     },
-    { id: "vat-ly",  name: "Vật lý",  icon: "🧲", color: "#7c3aed", description: "Cơ, điện, quang, nhiệt.", status: "soon", lessons: [] },
-    { id: "toan",    name: "Toán",    icon: "📐", color: "#d97706", description: "Đại số, hình học, giải tích, xác suất.", status: "soon", lessons: [] },
-    { id: "kinh-te", name: "Kinh tế", icon: "📈", color: "#dc2626", description: "Vi mô, vĩ mô, tài chính cơ bản.", status: "soon", lessons: [] }
+    { id: "vat-ly", logo: "assets/icons/vat-ly.webp",  name: "Vật lý",  icon: "🧲", color: "#7c3aed", description: "Cơ, điện, quang, nhiệt.", status: "soon", lessons: [] },
+    { id: "toan", logo: "assets/icons/toan.webp",    name: "Toán",    icon: "📐", color: "#d97706", description: "Đại số, hình học, giải tích, xác suất.", status: "soon", lessons: [] },
+    { id: "kinh-te", logo: "assets/icons/kinh-te.webp", name: "Kinh tế", icon: "📈", color: "#dc2626", description: "Vi mô, vĩ mô, tài chính cơ bản.", status: "soon", lessons: [] },
+    { id: "vu-tru",  logo: "assets/icons/vu-tru.webp", name: "Vũ trụ học", icon: "🔭", color: "#4338ca", description: "Thiên văn, các hành tinh, thiên hà, nguồn gốc vũ trụ.", status: "soon", lessons: [] }
   ]
 };
